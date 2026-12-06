@@ -5,31 +5,63 @@ title:
   ja: Legiomachia
   en: Legiomachia
 summary:
-  ja: 歩兵、騎兵、戦象、攻城兵器。野戦から渡河、攻城戦まで、古代の軍勢がぶつかり合うWebGLシミュレーター。
-  en: Infantry, cavalry, war elephants and siege engines collide. Watch ancient armies in open-field battles, river
-    crossings and sieges.
+  ja: 古代ローマから戦国日本・中世欧州・モンゴルまで、15の時代パックと16の戦場で数千の兵がぶつかり合うWebGL合戦シミュレーター。三重の城壁を持つ城塞都市の攻城戦、港への上陸戦、峡谷の隘路など、地形と兵一人ひとりの個性が戦況を動かす。日本語・英語に対応し、スマホでも観戦できる。
+  en: A WebGL battle simulator where thousands of soldiers clash across 16 battlefields and 15 era packs, from ancient Rome to Sengoku Japan, medieval Europe and the Mongols. Storm a city with three rings of walls, land on a harbour or hold a mountain pass; terrain and each soldier's character shape the battle. In Japanese and English, and playable on phones.
 technology:
 - Three.js
 - WebGL
 url: https://reki2000.github.io/legiomachia/
 repository: https://github.com/reki2000/legiomachia
 screenshots:
-- src: screenshots/623668faf22438ab252e/desktop-1.png
+- src: screenshots/2026-12/siege.png
   caption:
-    ja: PC・場面1
-    en: Desktop scene 1
-- src: screenshots/623668faf22438ab252e/desktop-2.png
+    ja: 攻城戦・三重の城壁の城塞に梯子と破城槌で攻め込む軍団
+    en: Siege · the legion storms a fortress with three rings of walls by ladder and ram
+- src: screenshots/2026-12/close-elephants.png
   caption:
-    ja: PC・場面2
-    en: Desktop scene 2
-- src: screenshots/623668faf22438ab252e/desktop-3.png
+    ja: カルタゴパック・戦象が歩兵の列に突っ込む
+    en: Carthage pack · war elephants plough into the infantry
+- src: screenshots/2026-12/close-legion.png
   caption:
-    ja: PC・場面3
-    en: Desktop scene 3
-- src: screenshots/623668faf22438ab252e/desktop-4.png
+    ja: 平原の会戦・ローマ軍団の白兵戦
+    en: Open field · legionaries at close quarters
+- src: screenshots/2026-12/close-ladder.png
   caption:
-    ja: PC・場面4
-    en: Desktop scene 4
+    ja: 斜めの城壁面に掛けた梯子を登る兵
+    en: Soldiers climb a ladder against an angled wall face
+  crop: {x: 300, y: 110, width: 980, height: 620}
+- src: screenshots/2026-12/japan.png
+  caption:
+    ja: 戦国日本パック・石垣の城に梯子を掛ける
+    en: Sengoku Japan pack · ladders against a stone-walled castle
+- src: screenshots/2026-12/close-gate.png
+  caption:
+    ja: 城門突破後、門内での乱戦
+    en: Melee inside the gate after the breach
+- src: screenshots/2026-12/close-knights.png
+  caption:
+    ja: 中世盛期パック・騎士と歩兵の乱戦
+    en: High medieval pack · knights and foot in the melee
+- src: screenshots/2026-12/close-sengoku.png
+  caption:
+    ja: 戦国日本パック・足軽の長槍と侍
+    en: Sengoku Japan pack · ashigaru pikes and samurai
+- src: screenshots/2026-12/field.png
+  caption:
+    ja: 平原の会戦・密集方陣と騎兵の衝突
+    en: Open field · dense formations and cavalry collide
+- src: screenshots/2026-12/harbor.png
+  caption:
+    ja: 港の上陸戦・沖の船団から浜へ攻め上がる
+    en: Harbour landing · troops push up the beach from the fleet offshore
+- src: screenshots/2026-12/thermopylae.png
+  caption:
+    ja: ギリシャ vs ペルシャ・夕暮れの峡谷の隘路
+    en: Greece vs Persia · a mountain pass at dusk
+- src: screenshots/2026-12/mobile-siege.png
+  caption:
+    ja: スマホ表示・枠のないUIで戦場を広く
+    en: Phone view · a frameless HUD leaves the battlefield clear
 note:
   ja: 対象年齢：10歳以上
   en: Ages 10+
