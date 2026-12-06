@@ -29,6 +29,7 @@ screenshots:
   caption:
     ja: 斜めの城壁面に掛けた梯子を登る兵
     en: Soldiers climb a ladder against an angled wall face
+  crop: {x: 300, y: 110, width: 980, height: 620}
 - src: screenshots/2026-12/japan.png
   caption:
     ja: 戦国日本パック・石垣の城に梯子を掛ける
