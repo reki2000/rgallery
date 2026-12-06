@@ -17,14 +17,38 @@ screenshots:
   caption:
     ja: 攻城戦・三重の城壁の城塞に梯子と破城槌で攻め込む軍団
     en: Siege · the legion storms a fortress with three rings of walls by ladder and ram
+- src: screenshots/2026-12/close-elephants.png
+  caption:
+    ja: カルタゴパック・戦象が歩兵の列に突っ込む
+    en: Carthage pack · war elephants plough into the infantry
+- src: screenshots/2026-12/close-legion.png
+  caption:
+    ja: 平原の会戦・ローマ軍団の白兵戦
+    en: Open field · legionaries at close quarters
+- src: screenshots/2026-12/close-ladder.png
+  caption:
+    ja: 斜めの城壁面に掛けた梯子を登る兵
+    en: Soldiers climb a ladder against an angled wall face
 - src: screenshots/2026-12/japan.png
   caption:
     ja: 戦国日本パック・石垣の城に梯子を掛ける
     en: Sengoku Japan pack · ladders against a stone-walled castle
+- src: screenshots/2026-12/close-gate.png
+  caption:
+    ja: 城門突破後、門内での乱戦
+    en: Melee inside the gate after the breach
+- src: screenshots/2026-12/close-knights.png
+  caption:
+    ja: 中世盛期パック・騎士と歩兵の乱戦
+    en: High medieval pack · knights and foot in the melee
+- src: screenshots/2026-12/close-sengoku.png
+  caption:
+    ja: 戦国日本パック・足軽の長槍と侍
+    en: Sengoku Japan pack · ashigaru pikes and samurai
 - src: screenshots/2026-12/field.png
   caption:
     ja: 平原の会戦・密集方陣と騎兵の衝突
-    en: Open-field battle · dense formations and cavalry collide
+    en: Open field · dense formations and cavalry collide
 - src: screenshots/2026-12/harbor.png
   caption:
     ja: 港の上陸戦・沖の船団から浜へ攻め上がる
