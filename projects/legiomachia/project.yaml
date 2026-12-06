@@ -5,8 +5,8 @@ title:
   ja: Legiomachia
   en: Legiomachia
 summary:
-  ja: 古代ローマから戦国日本・中世欧州・モンゴルまで、15の時代パックと16の戦場で数千の兵がぶつかり合うWebGL合戦シミュレーター。三重の城壁を持つ城塞都市の攻城戦、港への上陸戦、峡谷の隘路など、地形と兵一人ひとりの個性が戦況を動かす。スマホでも観戦可能。
-  en: A WebGL battle simulator where thousands of soldiers clash across 16 battlefields and 15 era packs, from ancient Rome to Sengoku Japan, medieval Europe and the Mongols. Storm a city with three rings of walls, land on a harbour or hold a mountain pass; terrain and each soldier's character shape the battle. Also playable on phones.
+  ja: 古代ローマから戦国日本・中世欧州・モンゴルまで、15の時代パックと16の戦場で数千の兵がぶつかり合うWebGL合戦シミュレーター。三重の城壁を持つ城塞都市の攻城戦、港への上陸戦、峡谷の隘路など、地形と兵一人ひとりの個性が戦況を動かす。日本語・英語に対応し、スマホでも観戦できる。
+  en: A WebGL battle simulator where thousands of soldiers clash across 16 battlefields and 15 era packs, from ancient Rome to Sengoku Japan, medieval Europe and the Mongols. Storm a city with three rings of walls, land on a harbour or hold a mountain pass; terrain and each soldier's character shape the battle. In Japanese and English, and playable on phones.
 technology:
 - Three.js
 - WebGL
@@ -15,8 +15,8 @@ repository: https://github.com/reki2000/legiomachia
 screenshots:
 - src: screenshots/2026-12/siege.png
   caption:
-    ja: 攻城戦・三重の城壁を持つ城塞都市に雪崩れ込む軍団
-    en: Siege · the legion pours into a city with three rings of walls
+    ja: 攻城戦・三重の城壁の城塞に梯子と破城槌で攻め込む軍団
+    en: Siege · the legion storms a fortress with three rings of walls by ladder and ram
 - src: screenshots/2026-12/japan.png
   caption:
     ja: 戦国日本パック・石垣の城に梯子を掛ける
@@ -35,8 +35,8 @@ screenshots:
     en: Greece vs Persia · a mountain pass at dusk
 - src: screenshots/2026-12/mobile-siege.png
   caption:
-    ja: スマホ表示・操作バーを絞って戦場を広く
-    en: Phone view · a slim control bar leaves the battlefield clear
+    ja: スマホ表示・枠のないUIで戦場を広く
+    en: Phone view · a frameless HUD leaves the battlefield clear
 note:
   ja: 対象年齢：10歳以上
   en: Ages 10+
