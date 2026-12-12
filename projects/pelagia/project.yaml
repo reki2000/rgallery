@@ -8,6 +8,7 @@ summary:
   en: Explore a sunlit coral reef with 32 species of tropical fish. Pick a fish from the field guide and swim alongside it to watch its fins paddle and its gills open and close.
 technology: [Three.js, WebGPU, TSL, Web Audio]
 url: https://reki2000.github.io/rgallery/assets/pelagia.htm
+repository: https://github.com/reki2000/demos-pelagia
 screenshots:
   - src: screenshots/reef.jpg
     caption:
