@@ -4,33 +4,33 @@ title:
   ja: Construct — 建築タイムラプス
   en: Construct — Building Time-Lapse
 summary:
-  ja: ピラミッド、コロッセウム、大聖堂、天守、超高層ビルなど8つの建物が、根切りから竣工まで部材一つずつ組み上がる3Dタイムラプス。工程表や断面で、足場の中や屋根裏の作業まで観察できます。
-  en: Watch eight buildings rise piece by piece, from excavation to completion, including the Great Pyramid, the Colosseum, a Gothic cathedral, a Japanese castle keep and a skyscraper. Use the schedule and section view to follow the work inside. The interface is in Japanese.
+  ja: ピラミッド、コロッセウム、大聖堂、天守、超高層ビルなど8つの建物を、作業員が資材を運び、揚げ、据えて完成させる3Dタイムラプス。人が歩く実際の速さから早回しまで切り替え、荷を運ぶ一人をカメラで追えます。
+  en: Watch crews carry, hoist and set every piece of eight buildings, including the Great Pyramid, the Colosseum, a Gothic cathedral, a Japanese castle keep and a skyscraper. Play at real walking pace or speed it up, and follow a single worker with the camera. The interface is in Japanese.
 technology: [JavaScript, WebGL2]
 url: https://reki2000.github.io/demos-building-lapse/
 repository: https://github.com/reki2000/demos-building-lapse
 screenshots:
-  - src: screenshots/colosseum.jpg
-    caption:
-      ja: 2階のヴォールトを築くコロッセウム
-      en: Building the second-storey vaults of the Colosseum
-  - src: screenshots/cathedral.jpg
-    caption:
-      ja: 内陣の完成後、身廊を築くゴシック大聖堂
-      en: Raising the nave of a Gothic cathedral after the choir is complete
-  - src: screenshots/castle.jpg
-    caption:
-      ja: 石垣の上で進む天守の建方
-      en: Framing a castle keep on its stone base
   - src: screenshots/pyramid.jpg
     caption:
-      ja: 傾斜路で石材を運ぶ大ピラミッド
-      en: Hauling stone up the ramps of the Great Pyramid
+      ja: そりで石材を引く大ピラミッドの作業員
+      en: Crews hauling stone on sledges across the Great Pyramid
+  - src: screenshots/colosseum.jpg
+    caption:
+      ja: 1階の石組みと放射壁が並行して進むコロッセウム
+      en: The first-storey arcade and radial walls of the Colosseum rising together
+  - src: screenshots/cathedral.jpg
+    caption:
+      ja: 担ぎ手と荷車が行き交うゴシック大聖堂
+      en: Porters and carts at work beside a Gothic cathedral
+  - src: screenshots/castle.jpg
+    caption:
+      ja: 斜路で石を引き上げる天守台
+      en: Dragging stone up ramps onto the castle keep base
   - src: screenshots/skyscraper.jpg
     caption:
       ja: 鉄骨と外装が並行して進む超高層ビル
       en: Steelwork and cladding advancing together on a skyscraper
-  - src: screenshots/castle-section.jpg
+  - src: screenshots/house.jpg
     caption:
-      ja: 断面表示で見る天守の内部
-      en: Inside the castle keep in section view
+      ja: 足場の間を材木が運ばれる木骨造住宅
+      en: Carrying timber to a half-timbered house under scaffolding
