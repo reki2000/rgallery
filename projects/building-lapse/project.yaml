@@ -1,0 +1,11 @@
+title:
+  ja: 建築タイムラプス
+  en: Building Time-Lapse
+summary:
+  ja: 石造りの塔、木骨造住宅、水車小屋、ゴシック聖堂が組み上がる様子を3Dで観察できます。作業員の人数や再生速度を変えたり、気になる工程に戻ったりできます。
+  en: Watch a stone tower, timber-framed house, watermill and Gothic cathedral take shape in 3D. Adjust the crew size and playback speed or revisit any construction stage.
+tags: [demo]
+technology: [JavaScript, WebGL]
+url: https://reki2000.github.io/demos-building-lapse/
+repository: https://github.com/reki2000/demos-building-lapse
+screenshots: []
