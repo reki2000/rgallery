@@ -2,83 +2,55 @@ order: 20
 tags:
 - demo
 title:
-  ja: Piano Recital
-  en: Piano Recital
+  ja: Pianist — 3Dリサイタル
+  en: Pianist — 3D Recital
 summary:
-  ja: MIDIから運指を自動生成し、音と指先、鍵盤がひとつの時間を刻む。クラシックやラグタイムなど全18曲を、複数のカメラで楽しむピアノ演奏デモ。
-  en: Automatically generated fingering brings MIDI notes, fingers and keys into sync. Enjoy 18 pieces, including
-    classical music and ragtime, with recorded grand-piano audio and multiple cameras.
+  ja: ピアノや弦・管・打楽器の独奏から、弦楽四重奏、ジャズ、フュージョンバンドまで。18種の楽器と6つの合奏による全97曲を、運指に合わせて動く奏者、流れる楽譜、録音された楽器音、複数のカメラで楽しむ3D演奏デモ。
+  en: From solo piano, strings, winds and percussion to a string quartet, jazz and a fusion band. Hear 97 pieces for 18 solo instruments and 6 ensembles, with players whose fingers follow the notes, a scrolling score, recorded instrument sounds and multiple cameras.
 technology:
+- JavaScript
 - WebGL
 - Web Audio
-- MIDI
 url: https://reki2000.github.io/demos-pianist/
 repository: https://github.com/reki2000/demos-pianist
 screenshots:
-- src: screenshots/f80c2b2b058e673cf7e1/desktop-1.png
+- src: screenshots/fusion.png
   caption:
-    ja: 英雄ポロネーズ・楽譜、演奏とプレイヤー操作
-    en: Heroic Polonaise · score, performance and playback controls
-  crop:
-    x: 55
-    y: 112
-    width: 1113
-    height: 818
-- src: screenshots/85dcb246edd80a1faa4e/desktop-1.png
+    ja: フュージョンバンド「Harbor Glass」・スラップベース入りの5人編成
+    en: Harbor Glass · five-piece fusion band with slap bass
+- src: screenshots/decet.png
   caption:
-    ja: 収録18曲の一覧
-    en: All 18 pieces
-  crop:
-    x: 55
-    y: 120
-    width: 1111
-    height: 558
-- src: screenshots/4e75c2227310ae25aa94/desktop-4.png
+    ja: パッヘルベルのカノン・10人編成の合奏
+    en: Pachelbel’s Canon · ten-player ensemble
+- src: screenshots/piano.png
   caption:
-    ja: 楽譜・演奏・操作パネルを含む全画面
-    en: Full interface with score, performance and controls
-- src: screenshots/4e75c2227310ae25aa94/desktop-2.png
+    ja: 英雄ポロネーズ・コンサートホールのピアノ独奏
+    en: Heroic Polonaise · solo piano in the concert hall
+- src: screenshots/guitar.png
   caption:
-    ja: 自動生成した運指・手元の視点
-    en: Automatically generated fingering · hands view
-  crop:
-    x: 64
-    y: 112
-    width: 1296
-    height: 736
-- src: screenshots/4e75c2227310ae25aa94/desktop-1.png
+    ja: アストゥリアス・運指付きの楽譜とギター独奏
+    en: Asturias · solo guitar with a fingered score
+- src: screenshots/cello.png
   caption:
-    ja: 英雄ポロネーズ・楽譜と演奏
-    en: Heroic Polonaise · live score and performance
-  crop:
-    x: 64
-    y: 112
-    width: 1296
-    height: 736
-- src: screenshots/4e75c2227310ae25aa94/mobile-1.png
+    ja: バッハの無伴奏チェロ組曲第1番・プレリュード
+    en: Prelude from Bach’s Cello Suite No. 1
+- src: screenshots/jazz.png
   caption:
-    ja: スマホ・楽譜と演奏
-    en: Mobile · score and performance
-  crop:
-    x: 16
-    y: 82
-    width: 357
-    height: 673
-- src: screenshots/4e75c2227310ae25aa94/mobile-2.png
+    ja: ジャズクラブのカルテット
+    en: Jazz quartet in the club
+- src: screenshots/slap.png
   caption:
-    ja: スマホ・楽譜と手元
-    en: Mobile · score and hands
-  crop:
-    x: 16
-    y: 82
-    width: 357
-    height: 673
-- src: screenshots/4e75c2227310ae25aa94/desktop-5.png
+    ja: エレキベース奏者を追うカメラ
+    en: Camera on the electric bass player
+- src: screenshots/menu.png
   caption:
-    ja: トルコ行進曲・楽譜と演奏
-    en: Rondo alla Turca · live score and performance
-  crop:
-    x: 64
-    y: 84
-    width: 1296
-    height: 552
+    ja: 18種の独奏楽器と6つの合奏から選ぶ曲目画面
+    en: Programme picker · 18 solo instruments and 6 ensembles
+- src: screenshots/mobile-quartet.png
+  caption:
+    ja: スマホ・弦楽四重奏
+    en: Mobile · string quartet
+- src: screenshots/mobile-violin.png
+  caption:
+    ja: スマホ・バイオリン独奏
+    en: Mobile · solo violin
