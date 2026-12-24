@@ -20,8 +20,29 @@ if (list) {
   clear.addEventListener('click', () => { search.value = ''; update(); search.focus(); });
 }
 
+const phone = matchMedia('(max-width: 640px)');
 const shots = [...document.querySelectorAll('.screenshot-link')];
 const dialog = document.querySelector('.lightbox');
+
+// Phones already show screenshots at full width, so a tap opens the project instead of the lightbox.
+const projectLink = shot => phone.matches ? shot.closest('.project').querySelector('.title-link') : null;
+const enlargeLabels = new Map(shots.map(shot => [shot, shot.getAttribute('aria-label')]));
+function labelShots() {
+  for (const shot of shots) {
+    const link = projectLink(shot);
+    shot.setAttribute('aria-label', link ? `${link.firstChild.textContent.trim()}: ${shot.dataset.caption}` : enlargeLabels.get(shot));
+  }
+}
+labelShots();
+phone.addEventListener('change', labelShots);
+shots.forEach(shot => shot.addEventListener('click', event => {
+  const link = projectLink(shot);
+  if (!link) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  link.click();
+}));
+
 if (dialog && typeof dialog.showModal === 'function' && shots.length) {
   let current = 0;
   let gallery = [];
@@ -56,7 +77,6 @@ if (dialog && typeof dialog.showModal === 'function' && shots.length) {
 }
 
 // Phones: the stylesheet turns each preview into a swipeable strip; advance it while in view.
-const phone = matchMedia('(max-width: 640px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.project-preview').forEach((strip, order) => {
   const slides = [...strip.querySelectorAll('.preview-shot:not([hidden])')];
