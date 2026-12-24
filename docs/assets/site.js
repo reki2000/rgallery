@@ -24,7 +24,7 @@ const phone = matchMedia('(max-width: 640px)');
 const shots = [...document.querySelectorAll('.screenshot-link')];
 const dialog = document.querySelector('.lightbox');
 
-// Phones already show screenshots at full width, so a tap opens the project instead of the lightbox.
+// On phones a tap on a screenshot opens the project instead of the lightbox.
 const projectLink = shot => phone.matches ? shot.closest('.project').querySelector('.title-link') : null;
 const enlargeLabels = new Map(shots.map(shot => [shot, shot.getAttribute('aria-label')]));
 function labelShots() {
@@ -76,33 +76,44 @@ if (dialog && typeof dialog.showModal === 'function' && shots.length) {
   dialog.addEventListener('close', () => trigger?.focus());
 }
 
-// Phones: the stylesheet turns each preview into a swipeable strip; advance it while in view.
+// Phones: the stylesheet turns each preview into a swipeable strip. Several are on screen
+// at once, so those in view take turns and only one moves at a time.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('.project-preview').forEach((strip, order) => {
-  const slides = [...strip.querySelectorAll('.preview-shot')];
+const playing = []; // Strips in view, next to move first.
+let turn;
+function schedule() {
+  clearTimeout(turn);
+  if (playing.length) turn = setTimeout(takeTurn, Math.max(1500, 3500 / playing.length));
+}
+function leave(strip) {
+  if (playing.includes(strip)) playing.splice(playing.indexOf(strip), 1);
+}
+async function takeTurn() {
+  if (playing.length && phone.matches && !reducedMotion.matches && !document.hidden && !dialog?.open) {
+    const strip = playing.shift();
+    playing.push(strip);
+    await strip.advance();
+  }
+  schedule();
+}
+document.querySelectorAll('.project-preview').forEach(element => {
+  const slides = [...element.querySelectorAll('.preview-shot')];
   if (slides.length < 2 || !('IntersectionObserver' in window)) return;
   const dots = document.createElement('div');
   dots.className = 'carousel-dots';
   dots.setAttribute('aria-hidden', 'true');
   dots.append(...slides.map(() => document.createElement('i')));
-  strip.after(dots);
+  element.after(dots);
 
   let step = 1;
-  let timer;
-  let visible = false;
   let touching = false;
   let stopped = false;
-  const position = () => Math.round(strip.scrollLeft / (strip.clientWidth || 1));
+  const position = () => Math.round(element.scrollLeft / (element.clientWidth || 1));
   function mark() {
     [...dots.children].forEach((dot, index) => dot.classList.toggle('on', index === position()));
   }
-  function schedule() {
-    clearTimeout(timer);
-    // Offset neighbours so that two strips on screen do not move in unison.
-    if (visible && !stopped) timer = setTimeout(advance, 3500 + (order % 3) * 700);
-  }
-  async function advance() {
-    if (phone.matches && !reducedMotion.matches && !document.hidden && !touching && !dialog?.open) {
+  const strip = {
+    async advance() {
       // Go back and forth rather than rewinding past every slide.
       const current = position();
       if (current >= slides.length - 1) step = -1;
@@ -111,20 +122,29 @@ document.querySelectorAll('.project-preview').forEach((strip, order) => {
       const image = slides[next].querySelector('img');
       if (image) {
         image.loading = 'eager';
-        await image.decode().catch(() => {});
+        // A slow image must not hold up the other strips; it gets its next turn.
+        const ready = await Promise.race([
+          image.decode().then(() => true, () => true),
+          new Promise(resolve => setTimeout(resolve, 1500, false)),
+        ]);
+        if (!ready) return;
       }
-      if (visible && !stopped && !touching) strip.scrollTo({ left: next * strip.clientWidth, behavior: 'smooth' });
-    }
-    schedule();
-  }
+      if (!touching && playing.includes(strip)) element.scrollTo({ left: next * element.clientWidth, behavior: 'smooth' });
+    },
+  };
   // Once someone swipes or focuses a strip, it is theirs: stop moving it.
-  function stop() { stopped = true; clearTimeout(timer); }
-  strip.addEventListener('touchstart', () => { touching = true; }, { passive: true });
-  for (const type of ['touchend', 'touchcancel']) strip.addEventListener(type, () => { touching = false; });
-  strip.addEventListener('wheel', event => { if (event.deltaX) stop(); }, { passive: true });
-  strip.addEventListener('focusin', stop);
-  strip.addEventListener('scroll', () => { if (touching) stop(); mark(); }, { passive: true });
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: .6 }).observe(strip);
+  function stop() { stopped = true; leave(strip); }
+  element.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  for (const type of ['touchend', 'touchcancel']) element.addEventListener(type, () => { touching = false; });
+  element.addEventListener('wheel', event => { if (event.deltaX) stop(); }, { passive: true });
+  element.addEventListener('focusin', stop);
+  element.addEventListener('scroll', () => { if (touching) stop(); mark(); }, { passive: true });
+  new IntersectionObserver(entries => {
+    const idle = !playing.length;
+    leave(strip);
+    if (entries.at(-1).isIntersecting && !stopped) playing.push(strip);
+    if (idle) schedule();
+  }, { threshold: .6 }).observe(element);
   mark();
 });
 
