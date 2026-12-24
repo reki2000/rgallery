@@ -181,7 +181,7 @@ def preview_photos(p, lang, prefix):
 def project_row(p, lang, prefix, number):
     title = h(p['title'][lang])
     if p.get('url'):
-        title = f'<a class="title-link" href="{h(p["url"])}" target="_blank" rel="noopener noreferrer">{title} <span aria-hidden="true">↗</span></a>'
+        title = f'<a class="title-link" href="{h(p["url"])}" target="_blank" rel="noopener noreferrer">{title}&nbsp;<span aria-hidden="true">↗</span></a>'
     source = github_link(p['repository'], p['title'][lang] + ' · GitHub') if p.get('repository') else ''
     note = f'<p class="project-note">{h(p["note"][lang])}</p>' if p.get('note') else ''
     search = ' '.join([p['title'][lang], p['summary'][lang], *p['technology'], *p['tags']])
