@@ -1,0 +1,35 @@
+order: 65
+tags: [text]
+title:
+  ja: 生成AI小説
+  en: AI-Generated Novels
+summary:
+  ja: 生成AIが執筆した小説を読むサイト。第一作『灰の冠』は、カエサルに挑んだガリアの王ヴェルキンジェトリックスの生涯を描く約5万5千字の歴史小説。読書の位置を覚えて続きから開き、Googleアカウントで端末間の同期もできる。
+  en: A reading site for novels written by generative AI. The first title, Hai no Kanmuri ("The Crown of Ashes"), is a historical novel following Vercingetorix, the Gallic king who defied Caesar. It remembers your place and can sync it across devices with a Google account.
+technology: [Japanese, Markdown, docsify]
+url: https://reki2000.github.io/genai-nobels/
+repository: https://github.com/reki2000/genai-nobels
+note:
+  ja: 小説本文は日本語です。
+  en: The novels are in Japanese.
+screenshots:
+  - src: screenshots/title.png
+    caption:
+      ja: 『灰の冠』の冒頭と章の目次
+      en: Opening of the first novel, with its chapter list
+  - src: screenshots/chapter.png
+    caption:
+      ja: 第三章の本文
+      en: Chapter 3
+  - src: screenshots/list.png
+    caption:
+      ja: 作品一覧と読書の進み具合
+      en: Novel list with reading progress
+  - src: screenshots/mobile.png
+    caption:
+      ja: スマホ表示・第五章
+      en: Phone view · Chapter 5
+  - src: screenshots/mobile-toc.png
+    caption:
+      ja: スマホ表示・章の目次
+      en: Phone view · chapter list
