@@ -5,9 +5,9 @@ title:
   ja: Aquarium
   en: Aquarium
 summary:
-  ja: 光が揺れる淡水の水槽と、小さなチェリーシュリンプ。水の吸収・散乱、ガラスの反射、生き物の動きをブラウザで再現する実験。
-  en: A freshwater tank with cherry shrimp. An experiment in water optics, glass reflections and procedural animation
-    using WebGPU and TSL.
+  ja: 水草が揺れる淡水の水槽に、チェリー・ヤマト・ビーの3種のエビが暮らす。カメラがゆっくり巡るシネマモードとBGM付きで、光や水、生き物の動きをブラウザで再現する実験。
+  en: A planted freshwater tank with three species of shrimp. A cinema mode tours the scene to music. An experiment
+    in water optics and procedural animation using WebGPU and TSL.
 technology:
 - Three.js
 - WebGPU
@@ -16,10 +16,18 @@ repository: https://github.com/reki2000/aquarium
 screenshots:
 - src: screenshots/overview.png
   caption:
-    ja: チェリーシュリンプの水槽全景
-    en: Cherry shrimp aquarium overview
-- src: screenshots/shrimp-closeup-13cec6d6114f.png
+    ja: 水草水槽の全景
+    en: Planted tank overview
+- src: screenshots/cherry.png
   caption:
-    ja: チェリーシュリンプの拡大
-    en: Cherry shrimp close-up
+    ja: チェリーシュリンプ
+    en: Red cherry shrimp
+- src: screenshots/amano.png
+  caption:
+    ja: ヤマトヌマエビ
+    en: Amano shrimp
+- src: screenshots/bee.png
+  caption:
+    ja: レッドビーシュリンプ
+    en: Crystal red (bee) shrimp
 url: https://reki2000.github.io/aquarium/
