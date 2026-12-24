@@ -20,8 +20,29 @@ if (list) {
   clear.addEventListener('click', () => { search.value = ''; update(); search.focus(); });
 }
 
+const phone = matchMedia('(max-width: 640px)');
 const shots = [...document.querySelectorAll('.screenshot-link')];
 const dialog = document.querySelector('.lightbox');
+
+// Phones already show screenshots at full width, so a tap opens the project instead of the lightbox.
+const projectLink = shot => phone.matches ? shot.closest('.project').querySelector('.title-link') : null;
+const enlargeLabels = new Map(shots.map(shot => [shot, shot.getAttribute('aria-label')]));
+function labelShots() {
+  for (const shot of shots) {
+    const link = projectLink(shot);
+    shot.setAttribute('aria-label', link ? `${link.firstChild.textContent.trim()}: ${shot.dataset.caption}` : enlargeLabels.get(shot));
+  }
+}
+labelShots();
+phone.addEventListener('change', labelShots);
+shots.forEach(shot => shot.addEventListener('click', event => {
+  const link = projectLink(shot);
+  if (!link) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  link.click();
+}));
+
 if (dialog && typeof dialog.showModal === 'function' && shots.length) {
   let current = 0;
   let gallery = [];
@@ -54,6 +75,58 @@ if (dialog && typeof dialog.showModal === 'function' && shots.length) {
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => trigger?.focus());
 }
+
+// Phones: the stylesheet turns each preview into a swipeable strip; advance it while in view.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.project-preview').forEach((strip, order) => {
+  const slides = [...strip.querySelectorAll('.preview-shot')];
+  if (slides.length < 2 || !('IntersectionObserver' in window)) return;
+  const dots = document.createElement('div');
+  dots.className = 'carousel-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  dots.append(...slides.map(() => document.createElement('i')));
+  strip.after(dots);
+
+  let step = 1;
+  let timer;
+  let visible = false;
+  let touching = false;
+  let stopped = false;
+  const position = () => Math.round(strip.scrollLeft / (strip.clientWidth || 1));
+  function mark() {
+    [...dots.children].forEach((dot, index) => dot.classList.toggle('on', index === position()));
+  }
+  function schedule() {
+    clearTimeout(timer);
+    // Offset neighbours so that two strips on screen do not move in unison.
+    if (visible && !stopped) timer = setTimeout(advance, 3500 + (order % 3) * 700);
+  }
+  async function advance() {
+    if (phone.matches && !reducedMotion.matches && !document.hidden && !touching && !dialog?.open) {
+      // Go back and forth rather than rewinding past every slide.
+      const current = position();
+      if (current >= slides.length - 1) step = -1;
+      if (current <= 0) step = 1;
+      const next = current + step;
+      const image = slides[next].querySelector('img');
+      if (image) {
+        image.loading = 'eager';
+        await image.decode().catch(() => {});
+      }
+      if (visible && !stopped && !touching) strip.scrollTo({ left: next * strip.clientWidth, behavior: 'smooth' });
+    }
+    schedule();
+  }
+  // Once someone swipes or focuses a strip, it is theirs: stop moving it.
+  function stop() { stopped = true; clearTimeout(timer); }
+  strip.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  for (const type of ['touchend', 'touchcancel']) strip.addEventListener(type, () => { touching = false; });
+  strip.addEventListener('wheel', event => { if (event.deltaX) stop(); }, { passive: true });
+  strip.addEventListener('focusin', stop);
+  strip.addEventListener('scroll', () => { if (touching) stop(); mark(); }, { passive: true });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: .6 }).observe(strip);
+  mark();
+});
 
 // Failed remote captures remain explicit, rather than showing a broken image.
 document.querySelectorAll('img').forEach(image => {
