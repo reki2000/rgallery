@@ -1,0 +1,56 @@
+order: 45
+tags: [demo]
+title:
+  ja: 機械獣図鑑100
+  en: Kikaiju — 100 Mechanical Beasts
+summary:
+  ja: 恐竜、猛獣、海の生き物、昆虫など、100種の機械獣を動かして眺める3D図鑑。シリンダーや歯車、配管がむき出しの機体が、16の動作と各10通りの変化で歩き、吠え、撃ち合う。狩りや砲撃戦などのシナリオに沿って自動で演じ、カメラも見せ場を追って切り替わる。
+  en: A 3D field guide to 100 mechanical beasts, from dinosaurs and big cats to sea creatures and insects. Built from exposed pistons, gears and piping, they walk, roar and open fire in 16 actions with 10 variations each. Scenarios such as a hunt or an artillery duel play out on their own while the camera cuts to the highlights. The interface is in Japanese.
+technology: [Three.js, WebGL, sculta]
+url: https://reki2000.github.io/kikaiju/
+repository: https://github.com/reki2000/kikaiju
+screenshots:
+  - src: screenshots/spino.jpg
+    caption:
+      ja: 可動式の背びれを立てて威嚇するスピノサウルス型
+      en: A Spinosaurus type raises its motorised sail in threat
+  - src: screenshots/dimetro-sail.jpg
+    caption:
+      ja: 背びれの冷却ファン、配管、駆動モーターと電線（ディメトロドン型）
+      en: Cooling fans, piping, drive motors and wiring in a Dimetrodon type's sail
+  - src: screenshots/mammoth.jpg
+    caption:
+      ja: 砲塔を載せて歩くマンモス型
+      en: A Mammoth type on the march with its turret
+  - src: screenshots/beetle.jpg
+    caption:
+      ja: 黒い骨格の脚で歩くカブトムシ型
+      en: A rhinoceros beetle type walking on black skeletal legs
+  - src: screenshots/tiger.jpg
+    caption:
+      ja: 腰の関節をひねって走るトラ型
+      en: A Tiger type at a run, twisting at its waist joint
+  - src: screenshots/shark.jpg
+    caption:
+      ja: 海中で噛みつくサメ型
+      en: A Shark type biting underwater
+  - src: screenshots/trike.jpg
+    caption:
+      ja: 角を構えるトリケラトプス型
+      en: A Triceratops type lowering its horns
+  - src: screenshots/eagle.jpg
+    caption:
+      ja: 翼を広げて飛ぶワシ型
+      en: An Eagle type in flight
+  - src: screenshots/scorpion.jpg
+    caption:
+      ja: 鋏と尾を振り上げるサソリ型
+      en: A Scorpion type with claws and tail raised
+  - src: screenshots/desktop.jpg
+    caption:
+      ja: PC表示・100種の一覧と動作の操作
+      en: Desktop view · the list of 100 and the motion controls
+  - src: screenshots/mobile.jpg
+    caption:
+      ja: スマホ表示・シナリオに沿って動くステゴサウルス型
+      en: Phone view · a Stegosaurus type acting out a scenario
