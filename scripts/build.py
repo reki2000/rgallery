@@ -173,9 +173,10 @@ def preview_photos(p, lang, prefix):
     for index, shot in enumerate(p['screenshots']):
         url = h(shot_url(p, shot, prefix))
         caption = h(shot['caption'][lang])
-        visible = index < 5
-        image = f'<img src="{url}" alt="{caption}" loading="lazy" decoding="async">' if visible else ''
-        photos += f'<a href="{url}" class="preview-shot screenshot-link shot-{index}" data-gallery="{h(p["id"])}" data-caption="{caption}" aria-label="{h(COPY[lang]["enlarge"])}: {caption}" {"hidden" if not visible else ""}>{image}</a>'
+        # Wide layouts show five; the phone carousel shows them all. Lazy images stay unloaded while hidden.
+        extra = ' extra-shot' if index >= 5 else ''
+        image = f'<img src="{url}" alt="{caption}" loading="lazy" decoding="async">'
+        photos += f'<a href="{url}" class="preview-shot screenshot-link shot-{index}{extra}" data-gallery="{h(p["id"])}" data-caption="{caption}" aria-label="{h(COPY[lang]["enlarge"])}: {caption}">{image}</a>'
     return photos
 
 def project_row(p, lang, prefix, number):

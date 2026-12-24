@@ -79,7 +79,7 @@ if (dialog && typeof dialog.showModal === 'function' && shots.length) {
 // Phones: the stylesheet turns each preview into a swipeable strip; advance it while in view.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.project-preview').forEach((strip, order) => {
-  const slides = [...strip.querySelectorAll('.preview-shot:not([hidden])')];
+  const slides = [...strip.querySelectorAll('.preview-shot')];
   if (slides.length < 2 || !('IntersectionObserver' in window)) return;
   const dots = document.createElement('div');
   dots.className = 'carousel-dots';

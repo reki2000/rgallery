@@ -80,6 +80,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .technologies { font-size: var(--text-small); color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
 .project-preview { grid-area: preview; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-width: 0; }
 .preview-shot { display: block; min-width: 0; overflow: hidden; background: #20232b; aspect-ratio: 16 / 10; cursor: zoom-in; }
+.extra-shot { display: none; }
 .preview-shot.shot-0 { grid-column: 1 / -1; }
 .preview-shot img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .3s; }
 .preview-shot:hover img { transform: scale(1.025); }
@@ -158,7 +159,7 @@ footer { padding: 34px 0 40px; color: var(--muted); font-size: var(--text-small)
 
   .project-preview { display: flex; gap: 0; margin: 0 calc(-1 * var(--gutter)); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .project-preview::-webkit-scrollbar { display: none; }
-  .preview-shot { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .preview-shot { display: block; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
   .preview-shot:focus-visible { outline-offset: -3px; }
   .preview-shot:hover img { transform: none; }
   .preview-shot .missing-cover { min-height: 100%; }
