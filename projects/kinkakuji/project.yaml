@@ -5,33 +5,42 @@ title:
   ja: 金閣寺
   en: Kinkaku-ji
 summary:
-  ja: 金箔の光、屋根の重なり、水面の反射。ブラウザの中で、金閣寺の建築をさまざまな視点から眺める3Dビューアー。高画質モードではレイトレーシングで反射と陰影を精細に描きます。
-  en: A browser-based view of the Golden Pavilion. Explore its architecture, golden surfaces and reflections from
-    six camera positions. High-quality mode uses ray tracing to refine reflections and shading.
+  ja: 四季と時刻、雪や雨、霧の中で移ろう金閣寺を眺める3Dビューアー。金箔の光、鏡湖池の映り込み、風に揺れる風鐸をブラウザの中に再現。建物の組み上げや分解、約90秒の映像上映、場面ごとに変わる和風のBGMも楽しめます。レイトレーシングで静止画を精細に仕上げることもできます。
+  en: See the Golden Pavilion through the seasons and hours, in snow, rain and mist, with glowing gold leaf, pond reflections and swaying wind bells. Watch it assemble or come apart, play a 90-second film, and listen to Japanese-style music that changes with the scene. Ray tracing can refine any still view.
 technology:
+- WebGPU
 - WebGL 2
 - Three.js
+- TSL
 - Ray tracing
 url: https://reki2000.github.io/demos-kinkakuji/
 repository: https://github.com/reki2000/demos-kinkakuji
 screenshots:
-- src: screenshots/912fc0cda76fc08def54/desktop-1.png
+- src: screenshots/autumn.png
   caption:
-    ja: 正面と水面の反射
-    en: Front view and reflections
-- src: screenshots/912fc0cda76fc08def54/desktop-2.png
+    ja: 秋、紅葉と水面に映る楼閣
+    en: Autumn colors and the pavilion mirrored in the pond
+- src: screenshots/winter.png
   caption:
-    ja: 1階の壁画と回廊
-    en: Ground-floor paintings and veranda
-- src: screenshots/912fc0cda76fc08def54/desktop-3.png
+    ja: 雪化粧の朝
+    en: A snowy winter morning
+- src: screenshots/night.png
   caption:
-    ja: 軒先と風鐸
-    en: Eaves and hanging bell
-- src: screenshots/912fc0cda76fc08def54/desktop-4.png
+    ja: 夜の灯り
+    en: Lit up at night
+- src: screenshots/eaves.png
+  caption:
+    ja: 軒裏に揺れる水の光と風鐸
+    en: Water light beneath the eaves, with a wind bell
+- src: screenshots/phoenix.png
   caption:
     ja: 屋根の鳳凰
     en: Phoenix on the roof
-- src: screenshots/912fc0cda76fc08def54/desktop-5.png
+- src: screenshots/spring.png
   caption:
-    ja: 裏側からの眺め
-    en: Rear view
+    ja: 春の鏡湖池
+    en: The pond in spring
+- src: screenshots/exploded.png
+  caption:
+    ja: 各層に分解した建物
+    en: The building separated into its floors
