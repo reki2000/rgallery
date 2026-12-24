@@ -1,0 +1,19 @@
+order: 55
+title:
+  ja: Lumen Field — 140文字のGLSL
+  en: Lumen Field — GLSL in 140 Characters
+summary:
+  ja: 72本の輪郭が重なって開く夜桜、鏡合わせの結晶、火の粉が描く三葉結び、月へ続く青い回廊。4つの動く絵を、共通の入出力を除いて各140文字以内のGLSLで描いた。作品を切り替えながら、光や動きを生む短いコードを読んでコピーできる。
+  en: Watch 72 outlines unfurl into a cherry blossom, crystals multiply in mirrors, embers trace a trefoil knot and blue arches lead to the moon. Each animation uses at most 140 characters of GLSL, excluding shared input and output code. Switch between the four pieces to read and copy their shaders.
+tags: [demo]
+technology: [GLSL, WebGL 2, JavaScript]
+url: https://lumen-field-glsl.rekih.chatgpt.site/
+screenshots:
+  - src: screenshots/sakura.webp
+    caption: {ja: 夜桜の五枚の花弁を描く光の糸, en: Threads of light trace five cherry blossom petals}
+  - src: screenshots/prism.webp
+    caption: {ja: 光の結晶が折り重なる漂晶, en: Mirrored crystals in Prism Drift}
+  - src: screenshots/knot.webp
+    caption: {ja: 赤い火の粒で描く三葉結び, en: Embers tracing a trefoil knot}
+  - src: screenshots/moon.webp
+    caption: {ja: 青いアーチの奥に浮かぶ月, en: A white moon framed by blue arches}
