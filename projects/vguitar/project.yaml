@@ -4,25 +4,29 @@ title:
   ja: vguitar — エレキギターシミュレーター
   en: vguitar — Electric Guitar Simulator
 summary:
-  ja: 弦の振動は物理、ピックアップから先は電気回路として計算し、その場で音にするエレキギター。11種のペダルとアーム、52曲のサンプルを備え、TAB譜やMIDIも鳴らせます。スマホではコードとソロの演奏画面で弾けます。
-  en: An electric guitar synthesized in real time, with physically modelled strings and a simulated pickup circuit. It has 11 pedals, a tremolo arm and 52 sample songs, and plays tablature and MIDI files. On a phone, play it from the chord and solo screens. The interface is in Japanese.
+  ja: 弦の振動は物理、ピックアップから先は電気回路として計算し、その場で音にするエレキギター。11種のペダルとアーム、52曲のサンプルを備え、TAB譜やMIDIも鳴らせます。スマホやタブレットではコード・指板・ソロの演奏画面で、グリッサンドやビブラートもかけられます。
+  en: An electric guitar synthesized in real time, with physically modelled strings and a simulated pickup circuit. It has 11 pedals, a tremolo arm and 52 sample songs, and plays tablature and MIDI files. On a phone or tablet, play it from the chord, fretboard and solo screens, with slides and vibrato. The interface is in Japanese.
 technology: [Rust, WebAssembly, Web Audio, JavaScript]
 url: https://reki2000.github.io/vguitar/
 repository: https://github.com/reki2000/vguitar
 screenshots:
   - src: screenshots/main.jpg
     caption:
-      ja: TAB譜の演奏に合わせて動く弦と、ピックアップやトーンの操作部
-      en: Strings moving with the tablature, beside the pickup and tone controls
-  - src: screenshots/pedals.jpg
+      ja: ギター、音作り、11種のペダルとアンプが1画面に並ぶメイン画面
+      en: Main screen with the guitar, tone controls, pedals and amp all in view
+  - src: screenshots/mobile-fretboard.jpg
     caption:
-      ja: 並べ替えできる11種のペダルとアンプ
-      en: Reorderable pedals and amp, 11 units in all
+      ja: スマホ・指板を押さえて弦をなぞる画面
+      en: Mobile · fret notes on the fretboard and strum the strings
   - src: screenshots/mobile-chord.jpg
     caption:
-      ja: スマホ・コードを押さえて弦をなぞる画面
-      en: Mobile · hold a chord and strum the strings
+      ja: スマホ・16個のコードから選んで弦をなぞる画面
+      en: Mobile · pick from 16 chords and strum the strings
   - src: screenshots/mobile-solo.jpg
     caption:
       ja: スマホ・スケールの音だけが並ぶソロ画面
       en: Mobile · solo screen showing only the notes of a scale
+  - src: screenshots/mobile-main.jpg
+    caption:
+      ja: スマホ・横バーで音を作るメイン画面
+      en: Mobile · main screen with slider bars for shaping the sound
