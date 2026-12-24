@@ -1,0 +1,52 @@
+order: 25
+tags: [game]
+title:
+  ja: HALLUCINENN
+  en: HALLUCINENN
+summary:
+  ja: 都市、群島、山岳、遺跡から宇宙、月面、敵基地、異星の方舟まで、全8面を飛ぶ3Dシューティング。戦いの途中で真上、斜め後方、真横と視点が入れ替わり、縦スクロールが横スクロールに変わる。ショットとレーザー、ロックオン、オプションを使い分けて、8体の巨大ボスに挑む。オープニング、エンディング、自動操縦のデモ付き。画面の表示は英語。
+  en: A 3D shoot-'em-up in eight stages, from a city, islands, mountains and ruins out to orbit, the moon, an enemy stronghold and an alien Ark. The view swings between overhead, behind and side-on in mid-fight, turning vertical scrolling into horizontal. Take on eight giant bosses with shots, lasers, lock-on missiles and options. Includes an opening, an ending and an autopilot demo.
+technology: [Three.js, WebGL, Web Audio, sculta]
+url: https://reki2000.github.io/hallucinenn/
+repository: https://github.com/reki2000/hallucinenn
+screenshots:
+  - src: screenshots/moon-walker.jpg
+    caption:
+      ja: 足先のジェットで月面に浮かぶボス「SELENE」
+      en: The boss SELENE hovering over the moon on its foot jets
+  - src: screenshots/canyon.jpg
+    caption:
+      ja: 1面・高層ビルの谷間を抜ける
+      en: Stage 1 · down a canyon of towers
+  - src: screenshots/temple.jpg
+    caption:
+      ja: 4面・列柱の参道で人型機の編隊と撃ち合う
+      en: Stage 4 · a mech squad on the temple road
+  - src: screenshots/colossus.jpg
+    caption:
+      ja: 4面のボス、石の巨像「AHAU」
+      en: AHAU, the stone colossus of stage 4
+  - src: screenshots/moon.jpg
+    caption:
+      ja: 6面・月へ向かって降下
+      en: Stage 6 · descending towards the moon
+  - src: screenshots/tether.jpg
+    caption:
+      ja: 5面・軌道エレベーターに沿って宇宙へ
+      en: Stage 5 · up the orbital tether into space
+  - src: screenshots/isles.jpg
+    caption:
+      ja: 2面・水没した神殿の島々
+      en: Stage 2 · islands of a drowned temple
+  - src: screenshots/ark.jpg
+    caption:
+      ja: 8面・異星の方舟
+      en: Stage 8 · the alien Ark
+  - src: screenshots/title.jpg
+    caption:
+      ja: PC表示・タイトル画面
+      en: Desktop view · title screen
+  - src: screenshots/mobile.jpg
+    caption:
+      ja: スマホ表示・縦画面でのプレイ
+      en: Phone view · playing in portrait
