@@ -114,8 +114,30 @@ footer { padding: 34px 0 40px; color: var(--muted); font-size: var(--text-small)
   .search input { width: 100%; }
 }
 
-/* Only phones shorten the summary. */
-.more { display: none; }
+/* A project's full text and screenshots, opened from the phone layout */
+.panel { width: 100%; max-width: 640px; max-height: 92vh; max-height: 92dvh; margin: auto auto 0; padding: 0; flex-direction: column; overflow: hidden; background: var(--paper); border: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; color: var(--ink); }
+.panel[open] { display: flex; animation: panel-in .22s ease-out; }
+@keyframes panel-in { from { transform: translateY(40px); opacity: 0; } }
+.panel::backdrop { background: #000a; }
+html:has(.panel[open]) { overflow: hidden; }
+.panel-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.panel-shots { display: grid; background: #0c0d11; }
+.panel-strip { grid-area: 1 / 1; min-width: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.panel-strip::-webkit-scrollbar { display: none; }
+.panel-strip > * { flex: 0 0 100%; aspect-ratio: 4 / 3; max-height: 55vh; scroll-snap-align: start; scroll-snap-stop: always; }
+.panel-strip > a:focus-visible { outline-offset: -3px; }
+.panel-strip img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.panel-shots .carousel-dots { grid-area: 1 / 1; z-index: 1; }
+.panel-text { padding: 14px 16px 18px; }
+.panel-tags { display: flex; gap: 4px; }
+.panel h2 { margin: 6px 0 8px; font-size: 20px; line-height: 1.4; }
+.panel-body > p, :lang(ja) .panel-body > p { margin: 0 0 10px; font-size: 15px; line-height: 1.8; }
+.panel-body > .project-note { color: var(--muted); font-size: 13px; }
+.panel .technologies { font-size: 12px; line-height: 1.6; }
+.close-panel { position: absolute; top: 8px; right: 8px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #000a; color: #fff; font-size: 24px; line-height: 1; }
+.panel-open { flex: 0 0 auto; margin: 10px 16px calc(12px + env(safe-area-inset-bottom)); padding: 12px; border-radius: 10px; background: var(--accent); color: var(--paper); font-size: 16px; font-weight: 600; text-align: center; text-decoration: none; }
+.panel-open:hover { color: var(--paper); }
+.panel-open[hidden], .panel-shots[hidden] { display: none; }
 
 /* Phones: compact type, one-line tools and a two-column grid of screenshot carousels */
 @media (max-width: 640px) {
@@ -154,21 +176,15 @@ footer { padding: 34px 0 40px; color: var(--muted); font-size: var(--text-small)
   .head-meta { grid-area: preview; z-index: 1; align-self: start; justify-self: start; gap: 3px; margin: 5px; pointer-events: none; }
   .number { display: none; }
   .tag { padding: 0 5px; border-radius: 3px; font-size: var(--text-fine); }
-  .project:not(.expanded) h2, .project:not(.expanded) .project-body > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .project h2, .project-body > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .project { cursor: pointer; -webkit-tap-highlight-color: #65b9df22; }
+  /* The arrow means "leaves the gallery"; here the title opens the panel. */
+  .project .title-link span { display: none; }
   .project-head h2 { grid-area: head; margin: 6px 0 0; line-height: 1.35; }
   .project-body > p, :lang(ja) .project-body > p { margin: 2px 0 0; font-size: var(--text-body); line-height: 1.5; }
-  .project:not(.expanded) .project-body > .project-note, .project:not(.expanded) .project-tech .icon-link { display: none; }
-  .project-body { position: relative; }
-  .project-body > p:first-child { cursor: pointer; }
-  /* The button covers the end of the second line, so a closed card is no taller. */
-  .more:not([hidden]) { display: block; position: absolute; top: calc(2px + 1.5 * var(--text-body)); right: 0; height: calc(1.5 * var(--text-body)); padding: 0 0 0 28px; border: 0; background: linear-gradient(90deg, transparent, var(--paper) 22px); color: var(--accent); font: inherit; font-size: 12px; line-height: calc(1.5 * var(--text-body)); cursor: pointer; }
-  /* Extend the touch target beyond the visible text. */
-  .more::after { content: ""; position: absolute; inset: -12px 0 -12px -8px; }
-  .expanded .more { position: relative; top: auto; height: 28px; margin-left: auto; line-height: 28px; }
-  .expanded .more::after { inset: -4px 0 -4px -8px; }
+  .project-body > .project-note, .project .icon-link { display: none; }
   .project-tech { margin-top: 2px; }
-  .project-tech .technologies { font-size: var(--text-fine); line-height: 1.5; opacity: .85; }
-  .project:not(.expanded) .technologies { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .project .technologies { font-size: var(--text-fine); line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
 
   .project-preview { display: flex; gap: 0; border-radius: 6px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .project-preview::-webkit-scrollbar { display: none; }
@@ -192,4 +208,5 @@ footer { padding: 34px 0 40px; color: var(--muted); font-size: var(--text-small)
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .preview-shot img { transition: none; }
+  .panel[open] { animation: none; }
 }

@@ -27,8 +27,7 @@ COPY = {
         empty='該当する作品がありません。', clear='検索をクリア',
         shots='スクリーンショット', enlarge='画像を拡大',
         close='閉じる', previous='前の画像', next='次の画像',
-        cover='画像準備中', language='表示言語',
-        more='もっと見る', less='閉じる',
+        cover='画像準備中', language='表示言語', open='サイトを開く',
     ),
     'en': dict(
         description='Demos and games for the browser.\nIdeas explored through conversation. A collection of things I make.',
@@ -37,8 +36,7 @@ COPY = {
         empty='No matching projects.', clear='Clear search',
         shots='Screenshots', enlarge='Enlarge image',
         close='Close', previous='Previous image', next='Next image',
-        cover='Preview coming soon', language='Language',
-        more='More', less='Less',
+        cover='Preview coming soon', language='Language', open='Open site',
     ),
 }
 
@@ -187,11 +185,10 @@ def project_row(p, lang, prefix, number):
         title = f'<a class="title-link" href="{h(p["url"])}" target="_blank" rel="noopener noreferrer">{title}&nbsp;<span aria-hidden="true">↗</span></a>'
     source = github_link(p['repository'], p['title'][lang] + ' · GitHub') if p.get('repository') else ''
     note = f'<p class="project-note">{h(p["note"][lang])}</p>' if p.get('note') else ''
-    more = f'<button type="button" class="more" hidden aria-expanded="false" data-less="{h(COPY[lang]["less"])}">{h(COPY[lang]["more"])}</button>'
     search = ' '.join([p['title'][lang], p['summary'][lang], *p['technology'], *p['tags']])
     return f'''<article id="project-{h(p['id'])}" class="project" data-tags="{h(' '.join(p['tags']))}" data-search="{h(search.lower())}">
       <div class="project-head"><div class="head-meta"><span class="number mono">{number:02d}</span>{badges(p)}</div><h2>{title}</h2></div>
-      <div class="project-body"><p>{h(p['summary'][lang])}</p>{more}{note}
+      <div class="project-body"><p>{h(p['summary'][lang])}</p>{note}
       <div class="project-tech"><span class="technologies mono">{h(' · '.join(p['technology']))}</span>{source}</div></div>
       <div class="project-preview">{preview_photos(p, lang, prefix)}</div></article>'''
 
@@ -240,6 +237,7 @@ def shell(body, lang, prefix, counterpart, title, description, canonical, site):
 <div class="header-right">{github_link(site["repository"], site["name"] + " · GitHub", "github-link")}<nav class="languages" aria-label="{h(c['language'])}">{language_switch(lang, counterpart)}</nav></div></header>
 <main id="main">{body}</main><footer><span class="mono">© {h(site['author'])}</span></footer></div>
 <dialog class="lightbox" aria-label="{h(c['shots'])}"><div class="lightbox-top"><span class="lightbox-caption"></span><button class="close-lightbox" aria-label="{h(c['close'])}">×</button></div><img alt=""><div class="lightbox-bottom"><button class="previous-shot" aria-label="{h(c['previous'])}">←</button><span class="lightbox-count mono"></span><button class="next-shot" aria-label="{h(c['next'])}">→</button></div></dialog>
+<dialog class="panel" aria-labelledby="panel-title"><button class="close-panel" aria-label="{h(c['close'])}">×</button><div class="panel-scroll"><div class="panel-shots"></div><div class="panel-text"><div class="panel-tags"></div><h2 id="panel-title"></h2><div class="panel-body"></div></div></div><a class="panel-open" target="_blank" rel="noopener noreferrer">{h(c['open'])} <span aria-hidden="true">↗</span></a></dialog>
 </body></html>'''
 
 # ---------------------------------------------------------------------------
