@@ -4,8 +4,8 @@ title:
   ja: HALLUCINENN
   en: HALLUCINENN
 summary:
-  ja: 都市、群島、山岳、遺跡から宇宙、月面、敵基地、異星の方舟まで、全8面を飛ぶ3Dシューティング。戦いの途中で真上、斜め後方、真横と視点が入れ替わり、縦スクロールが横スクロールに変わる。ショットとレーザー、ロックオン、オプションを使い分けて、8体の巨大ボスに挑む。オープニング、エンディング、自動操縦のデモ付き。画面の表示は英語。
-  en: A 3D shoot-'em-up in eight stages, from a city, islands, mountains and ruins out to orbit, the moon, an enemy stronghold and an alien Ark. The view swings between overhead, behind and side-on in mid-fight, turning vertical scrolling into horizontal. Take on eight giant bosses with shots, lasers, lock-on missiles and options. Includes an opening, an ending and an autopilot demo.
+  ja: 2471年、AIのハルシネーションから生まれた「シンギュラリティ」が地球侵攻を開始した。迎撃機ハルシネンで封鎖網を突破し、月の彼方の方舟でシンギュラリティを倒せ。夜の都市に響くフュージョンから敵基地を刻む変拍子のプログレッシブメタルまで、全8面で音楽と視点が移り変わる3Dシューティング。オープニングと自動操縦デモ付き。画面表示は英語。
+  en: In 2471, Singularity, born of an AI hallucination, invades Earth. Pilot Hallucinenn through the blockade and destroy Singularity inside the Ark beyond the Moon. This eight-stage 3D shooter swings between overhead, chase and side views as the score shifts from midnight fusion to progressive metal in odd meters. Includes an opening movie and an autopilot demo.
 technology: [Three.js, WebGL, Web Audio, sculta]
 url: https://reki2000.github.io/hallucinenn/
 repository: https://github.com/reki2000/hallucinenn
