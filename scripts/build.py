@@ -28,6 +28,7 @@ COPY = {
         shots='スクリーンショット', enlarge='画像を拡大',
         close='閉じる', previous='前の画像', next='次の画像',
         cover='画像準備中', language='表示言語',
+        more='もっと見る', less='閉じる',
     ),
     'en': dict(
         description='Demos and games for the browser.\nIdeas explored through conversation. A collection of things I make.',
@@ -37,6 +38,7 @@ COPY = {
         shots='Screenshots', enlarge='Enlarge image',
         close='Close', previous='Previous image', next='Next image',
         cover='Preview coming soon', language='Language',
+        more='More', less='Less',
     ),
 }
 
@@ -185,10 +187,11 @@ def project_row(p, lang, prefix, number):
         title = f'<a class="title-link" href="{h(p["url"])}" target="_blank" rel="noopener noreferrer">{title}&nbsp;<span aria-hidden="true">↗</span></a>'
     source = github_link(p['repository'], p['title'][lang] + ' · GitHub') if p.get('repository') else ''
     note = f'<p class="project-note">{h(p["note"][lang])}</p>' if p.get('note') else ''
+    more = f'<button type="button" class="more" hidden aria-expanded="false" data-less="{h(COPY[lang]["less"])}">{h(COPY[lang]["more"])}</button>'
     search = ' '.join([p['title'][lang], p['summary'][lang], *p['technology'], *p['tags']])
     return f'''<article id="project-{h(p['id'])}" class="project" data-tags="{h(' '.join(p['tags']))}" data-search="{h(search.lower())}">
       <div class="project-head"><div class="head-meta"><span class="number mono">{number:02d}</span>{badges(p)}</div><h2>{title}</h2></div>
-      <div class="project-body"><p>{h(p['summary'][lang])}</p>{note}
+      <div class="project-body"><p>{h(p['summary'][lang])}</p>{more}{note}
       <div class="project-tech"><span class="technologies mono">{h(' · '.join(p['technology']))}</span>{source}</div></div>
       <div class="project-preview">{preview_photos(p, lang, prefix)}</div></article>'''
 

@@ -76,6 +76,28 @@ if (dialog && typeof dialog.showModal === 'function' && shots.length) {
   dialog.addEventListener('close', () => trigger?.focus());
 }
 
+// Phones clamp each summary to two lines; the button or a tap on the text opens the rest.
+document.querySelectorAll('.project').forEach(project => {
+  const text = project.querySelector('.project-body > p');
+  const button = project.querySelector('.more');
+  const labels = [button.textContent, button.dataset.less];
+  const extras = project.querySelector('.project-note, .repository-link');
+  function toggle() {
+    const open = project.classList.toggle('expanded');
+    button.setAttribute('aria-expanded', open);
+    button.textContent = labels[Number(open)];
+  }
+  button.addEventListener('click', toggle);
+  text.addEventListener('click', () => {
+    if (phone.matches && !button.hidden && getSelection().isCollapsed) toggle();
+  });
+  function measure() {
+    if (!project.classList.contains('expanded')) button.hidden = !extras && text.scrollHeight <= text.clientHeight + 1;
+  }
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(text);
+});
+
 // Phones: the stylesheet turns each preview into a swipeable strip. Several are on screen
 // at once, so those in view take turns and only one moves at a time.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

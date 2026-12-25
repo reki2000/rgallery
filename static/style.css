@@ -114,6 +114,9 @@ footer { padding: 34px 0 40px; color: var(--muted); font-size: var(--text-small)
   .search input { width: 100%; }
 }
 
+/* Only phones shorten the summary. */
+.more { display: none; }
+
 /* Phones: compact type, one-line tools and a two-column grid of screenshot carousels */
 @media (max-width: 640px) {
   :root { --gutter: 16px; --text-small: 14px; --text-body: 13px; --text-title: 15px; --text-fine: 10px; }
@@ -151,12 +154,21 @@ footer { padding: 34px 0 40px; color: var(--muted); font-size: var(--text-small)
   .head-meta { grid-area: preview; z-index: 1; align-self: start; justify-self: start; gap: 3px; margin: 5px; pointer-events: none; }
   .number { display: none; }
   .tag { padding: 0 5px; border-radius: 3px; font-size: var(--text-fine); }
-  .project h2, .project-body > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .project:not(.expanded) h2, .project:not(.expanded) .project-body > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .project-head h2 { grid-area: head; margin: 6px 0 0; line-height: 1.35; }
   .project-body > p, :lang(ja) .project-body > p { margin: 2px 0 0; font-size: var(--text-body); line-height: 1.5; }
-  .project-body > .project-note, .project-tech .icon-link { display: none; }
+  .project:not(.expanded) .project-body > .project-note, .project:not(.expanded) .project-tech .icon-link { display: none; }
+  .project-body { position: relative; }
+  .project-body > p:first-child { cursor: pointer; }
+  /* The button covers the end of the second line, so a closed card is no taller. */
+  .more:not([hidden]) { display: block; position: absolute; top: calc(2px + 1.5 * var(--text-body)); right: 0; height: calc(1.5 * var(--text-body)); padding: 0 0 0 28px; border: 0; background: linear-gradient(90deg, transparent, var(--paper) 22px); color: var(--accent); font: inherit; font-size: 12px; line-height: calc(1.5 * var(--text-body)); cursor: pointer; }
+  /* Extend the touch target beyond the visible text. */
+  .more::after { content: ""; position: absolute; inset: -12px 0 -12px -8px; }
+  .expanded .more { position: relative; top: auto; height: 28px; margin-left: auto; line-height: 28px; }
+  .expanded .more::after { inset: -4px 0 -4px -8px; }
   .project-tech { margin-top: 2px; }
-  .project-tech .technologies { font-size: var(--text-fine); line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
+  .project-tech .technologies { font-size: var(--text-fine); line-height: 1.5; opacity: .85; }
+  .project:not(.expanded) .technologies { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .project-preview { display: flex; gap: 0; border-radius: 6px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .project-preview::-webkit-scrollbar { display: none; }
