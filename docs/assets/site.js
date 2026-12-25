@@ -24,24 +24,90 @@ const phone = matchMedia('(max-width: 640px)');
 const shots = [...document.querySelectorAll('.screenshot-link')];
 const dialog = document.querySelector('.lightbox');
 
-// On phones a tap on a screenshot opens the project instead of the lightbox.
-const projectLink = shot => phone.matches ? shot.closest('.project').querySelector('.title-link') : null;
+// On phones a tap anywhere on a project opens a panel with its full text and screenshots.
+const panel = document.querySelector('.panel');
+const usesPanel = () => phone.matches && typeof panel?.showModal === 'function';
+const projectTitle = project => project.querySelector('h2').firstElementChild?.firstChild.textContent.trim() || project.querySelector('h2').textContent.trim();
 const enlargeLabels = new Map(shots.map(shot => [shot, shot.getAttribute('aria-label')]));
-function labelShots() {
+function labelLinks() {
   for (const shot of shots) {
-    const link = projectLink(shot);
-    shot.setAttribute('aria-label', link ? `${link.firstChild.textContent.trim()}: ${shot.dataset.caption}` : enlargeLabels.get(shot));
+    shot.setAttribute('aria-label', usesPanel() ? `${projectTitle(shot.closest('.project'))}: ${shot.dataset.caption}` : enlargeLabels.get(shot));
+  }
+  for (const link of document.querySelectorAll('.project .title-link, .project .preview-shot')) {
+    if (usesPanel()) link.setAttribute('aria-haspopup', 'dialog');
+    else link.removeAttribute('aria-haspopup');
   }
 }
-labelShots();
-phone.addEventListener('change', labelShots);
-shots.forEach(shot => shot.addEventListener('click', event => {
-  const link = projectLink(shot);
-  if (!link) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  link.click();
-}));
+labelLinks();
+phone.addEventListener('change', labelLinks);
+
+function makeDots(count) {
+  const dots = document.createElement('div');
+  dots.className = 'carousel-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  dots.append(...Array.from({ length: count }, () => document.createElement('i')));
+  return dots;
+}
+const slidePosition = strip => Math.round(strip.scrollLeft / (strip.clientWidth || 1));
+function markDots(dots, strip) {
+  [...dots.children].forEach((dot, index) => dot.classList.toggle('on', index === slidePosition(strip)));
+}
+
+if (typeof panel?.showModal === 'function') {
+  const holder = panel.querySelector('.panel-shots');
+  const siteLink = panel.querySelector('.panel-open');
+  function fill(project, index) {
+    const url = project.querySelector('.title-link')?.href;
+    const title = project.querySelector('h2').cloneNode(true);
+    title.querySelector('a')?.removeAttribute('aria-haspopup');
+    panel.querySelector('h2').replaceChildren(...title.childNodes);
+    panel.querySelector('.panel-tags').replaceChildren(...[...project.querySelectorAll('.tag')].map(tag => tag.cloneNode(true)));
+    panel.querySelector('.panel-body').replaceChildren(...[...project.querySelector('.project-body').children].map(part => part.cloneNode(true)));
+    siteLink.hidden = !url;
+    if (url) siteLink.href = url;
+
+    const strip = document.createElement('div');
+    strip.className = 'panel-strip';
+    strip.append(...[...project.querySelectorAll('.preview-shot')].map(shot => {
+      // A tap on a screenshot goes to the site, like the title and the button.
+      const slide = document.createElement(url ? 'a' : 'div');
+      if (url) Object.assign(slide, { href: url, target: '_blank', rel: 'noopener noreferrer' });
+      const image = shot.querySelector('img').cloneNode();
+      slide.append(image);
+      return slide;
+    }));
+    const count = strip.children.length;
+    holder.replaceChildren(strip);
+    holder.hidden = !count;
+    panel.showModal();
+    panel.querySelector('.panel-scroll').scrollTop = 0;
+    strip.scrollLeft = index * strip.clientWidth;
+    if (count > 1) {
+      const dots = makeDots(count);
+      holder.append(dots);
+      strip.addEventListener('scroll', () => markDots(dots, strip), { passive: true });
+      markDots(dots, strip);
+    }
+  }
+  // An entry in the history lets the back button or gesture close the panel.
+  if (history.state?.panel) history.replaceState(null, '');
+  document.querySelectorAll('.project').forEach(project => project.addEventListener('click', event => {
+    if (!usesPanel() || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const slides = [...project.querySelectorAll('.preview-shot')];
+    fill(project, Math.max(0, slides.indexOf(event.target.closest('.preview-shot'))));
+    history.pushState({ panel: project.id }, '');
+  }, true));
+  addEventListener('popstate', () => {
+    const project = history.state?.panel && document.getElementById(history.state.panel);
+    if (project && !panel.open) fill(project, 0);
+    else if (!project && panel.open) panel.close();
+  });
+  panel.addEventListener('close', () => { if (history.state?.panel) history.back(); });
+  panel.querySelector('.close-panel').addEventListener('click', () => panel.close());
+  panel.addEventListener('click', event => { if (event.target === panel) panel.close(); });
+}
 
 if (dialog && typeof dialog.showModal === 'function' && shots.length) {
   let current = 0;
@@ -89,7 +155,7 @@ function leave(strip) {
   if (playing.includes(strip)) playing.splice(playing.indexOf(strip), 1);
 }
 async function takeTurn() {
-  if (playing.length && phone.matches && !reducedMotion.matches && !document.hidden && !dialog?.open) {
+  if (playing.length && phone.matches && !reducedMotion.matches && !document.hidden && !dialog?.open && !panel?.open) {
     const strip = playing.shift();
     playing.push(strip);
     await strip.advance();
@@ -99,23 +165,16 @@ async function takeTurn() {
 document.querySelectorAll('.project-preview').forEach(element => {
   const slides = [...element.querySelectorAll('.preview-shot')];
   if (slides.length < 2 || !('IntersectionObserver' in window)) return;
-  const dots = document.createElement('div');
-  dots.className = 'carousel-dots';
-  dots.setAttribute('aria-hidden', 'true');
-  dots.append(...slides.map(() => document.createElement('i')));
+  const dots = makeDots(slides.length);
   element.after(dots);
 
   let step = 1;
   let touching = false;
   let stopped = false;
-  const position = () => Math.round(element.scrollLeft / (element.clientWidth || 1));
-  function mark() {
-    [...dots.children].forEach((dot, index) => dot.classList.toggle('on', index === position()));
-  }
   const strip = {
     async advance() {
       // Go back and forth rather than rewinding past every slide.
-      const current = position();
+      const current = slidePosition(element);
       if (current >= slides.length - 1) step = -1;
       if (current <= 0) step = 1;
       const next = current + step;
@@ -138,14 +197,14 @@ document.querySelectorAll('.project-preview').forEach(element => {
   for (const type of ['touchend', 'touchcancel']) element.addEventListener(type, () => { touching = false; });
   element.addEventListener('wheel', event => { if (event.deltaX) stop(); }, { passive: true });
   element.addEventListener('focusin', stop);
-  element.addEventListener('scroll', () => { if (touching) stop(); mark(); }, { passive: true });
+  element.addEventListener('scroll', () => { if (touching) stop(); markDots(dots, element); }, { passive: true });
   new IntersectionObserver(entries => {
     const idle = !playing.length;
     leave(strip);
     if (entries.at(-1).isIntersecting && !stopped) playing.push(strip);
     if (idle) schedule();
   }, { threshold: .6 }).observe(element);
-  mark();
+  markDots(dots, element);
 });
 
 // Failed remote captures remain explicit, rather than showing a broken image.

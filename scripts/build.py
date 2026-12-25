@@ -27,7 +27,7 @@ COPY = {
         empty='該当する作品がありません。', clear='検索をクリア',
         shots='スクリーンショット', enlarge='画像を拡大',
         close='閉じる', previous='前の画像', next='次の画像',
-        cover='画像準備中', language='表示言語',
+        cover='画像準備中', language='表示言語', open='サイトを開く',
     ),
     'en': dict(
         description='Demos and games for the browser.\nIdeas explored through conversation. A collection of things I make.',
@@ -36,7 +36,7 @@ COPY = {
         empty='No matching projects.', clear='Clear search',
         shots='Screenshots', enlarge='Enlarge image',
         close='Close', previous='Previous image', next='Next image',
-        cover='Preview coming soon', language='Language',
+        cover='Preview coming soon', language='Language', open='Open site',
     ),
 }
 
@@ -237,6 +237,7 @@ def shell(body, lang, prefix, counterpart, title, description, canonical, site):
 <div class="header-right">{github_link(site["repository"], site["name"] + " · GitHub", "github-link")}<nav class="languages" aria-label="{h(c['language'])}">{language_switch(lang, counterpart)}</nav></div></header>
 <main id="main">{body}</main><footer><span class="mono">© {h(site['author'])}</span></footer></div>
 <dialog class="lightbox" aria-label="{h(c['shots'])}"><div class="lightbox-top"><span class="lightbox-caption"></span><button class="close-lightbox" aria-label="{h(c['close'])}">×</button></div><img alt=""><div class="lightbox-bottom"><button class="previous-shot" aria-label="{h(c['previous'])}">←</button><span class="lightbox-count mono"></span><button class="next-shot" aria-label="{h(c['next'])}">→</button></div></dialog>
+<dialog class="panel" aria-labelledby="panel-title"><button class="close-panel" aria-label="{h(c['close'])}">×</button><div class="panel-scroll"><div class="panel-shots"></div><div class="panel-text"><div class="panel-tags"></div><h2 id="panel-title"></h2><div class="panel-body"></div></div></div><a class="panel-open" target="_blank" rel="noopener noreferrer">{h(c['open'])} <span aria-hidden="true">↗</span></a></dialog>
 </body></html>'''
 
 # ---------------------------------------------------------------------------
