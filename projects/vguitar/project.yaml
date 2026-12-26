@@ -4,16 +4,20 @@ title:
   ja: vguitar — エレキギターシミュレーター
   en: vguitar — Electric Guitar Simulator
 summary:
-  ja: 弦の振動は物理、ピックアップから先は電気回路として計算し、その場で音にするエレキギター。11種のペダルとアーム、52曲のサンプルを備え、TAB譜やMIDIも鳴らせます。スマホやタブレットではコード・指板・ソロの演奏画面で、グリッサンドやビブラートもかけられます。
-  en: An electric guitar synthesized in real time, with physically modelled strings and a simulated pickup circuit. It has 11 pedals, a tremolo arm and 52 sample songs, and plays tablature and MIDI files. On a phone or tablet, play it from the chord, fretboard and solo screens, with slides and vibrato. The interface is in Japanese.
+  ja: 弦の振動は物理、ピックアップから先は電気回路として計算し、その場で音にするエレキギター。12種のペダルとマスターEQ、アーム、53曲のサンプルを備え、TAB譜やMIDIも鳴らせます。画面のピックで弦を弾いたり、波形を見ながら音を作ったりできます。スマホやタブレットではコード・指板・ソロの演奏画面で、グリッサンドやビブラートもかけられます。
+  en: An electric guitar synthesized in real time, with physically modelled strings and a simulated pickup circuit. It has 12 pedals, a master EQ, a tremolo arm and 53 sample songs, and plays tablature and MIDI files. Drag the on-screen pick across the strings, or shape the sound while watching its waveform. On a phone or tablet, play it from the chord, fretboard and solo screens, with slides and vibrato. The interface is in English and Japanese.
 technology: [Rust, WebAssembly, Web Audio, JavaScript]
 url: https://reki2000.github.io/vguitar/
 repository: https://github.com/reki2000/vguitar
 screenshots:
   - src: screenshots/main.jpg
     caption:
-      ja: ギター、音作り、11種のペダルとアンプが1画面に並ぶメイン画面
-      en: Main screen with the guitar, tone controls, pedals and amp all in view
+      ja: ギター、音作り、ペダルとアンプが1画面に並ぶメイン画面。オンのペダルだけが色づく
+      en: Main screen with the guitar, tone controls, pedals and amp all in view; only active pedals light up
+  - src: screenshots/scope.jpg
+    caption:
+      ja: 弦の信号と出力の波形を見る窓(英語表示)
+      en: Scope window showing the string signal and the output (English interface)
   - src: screenshots/mobile-fretboard.jpg
     caption:
       ja: スマホ・指板を押さえて弦をなぞる画面
