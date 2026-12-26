@@ -155,6 +155,9 @@ def h(value):
 
 GITHUB_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>'
 
+# Same shapes as static/favicon.svg, without the tile: an "r" that is also the corner of a picture frame.
+LOGO_MARK = '<svg class="logo-mark" viewBox="6 6 20 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 26V13a7 7 0 0 1 7-7h13v4H13a3 3 0 0 0-3 3v13z"/><rect class="logo-art" x="14" y="14" width="12" height="12" rx="1.5"/></svg>'
+
 def github_link(url, label, class_name='repository-link'):
     return f'<a class="{class_name} icon-link" href="{h(url)}" target="_blank" rel="noopener noreferrer" aria-label="{h(label)}" title="{h(label)}">{GITHUB_ICON}</a>'
 
@@ -231,9 +234,10 @@ def shell(body, lang, prefix, counterpart, title, description, canonical, site):
 <meta name="theme-color" content="#16171d"><link rel="canonical" href="{h(site['url'] + canonical)}">
 <link rel="alternate" hreflang="{'ja' if english else 'en'}" href="{h(site['url'] + (canonical.removeprefix('en/') if english else 'en/' + canonical))}">
 <meta property="og:type" content="website"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(description)}"><meta property="og:url" content="{h(site['url'] + canonical)}">
+<link rel="icon" href="{prefix}assets/favicon-48.png?v={asset_version('favicon-48.png')}" sizes="48x48" type="image/png"><link rel="icon" href="{prefix}assets/favicon.svg?v={asset_version('favicon.svg')}" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v={asset_version('apple-touch-icon.png')}">
 <link rel="stylesheet" href="{prefix}assets/style.css?v={asset_version('style.css')}"><script src="{prefix}assets/site.js?v={asset_version('site.js')}" defer></script></head>
 <body><a class="skip-link" href="#main">{'本文へ' if lang == 'ja' else 'Skip to content'}</a><div class="page">
-<header class="site-header"><a class="wordmark" href="index.html">{h(site['name'])}</a>
+<header class="site-header"><a class="wordmark" href="index.html">{LOGO_MARK}<span>{h(site['name'])}</span></a>
 <div class="header-right">{github_link(site["repository"], site["name"] + " · GitHub", "github-link")}<nav class="languages" aria-label="{h(c['language'])}">{language_switch(lang, counterpart)}</nav></div></header>
 <main id="main">{body}</main><footer><span class="mono">© {h(site['author'])}</span></footer></div>
 <dialog class="lightbox" aria-label="{h(c['shots'])}"><div class="lightbox-top"><span class="lightbox-caption"></span><button class="close-lightbox" aria-label="{h(c['close'])}">×</button></div><img alt=""><div class="lightbox-bottom"><button class="previous-shot" aria-label="{h(c['previous'])}">←</button><span class="lightbox-count mono"></span><button class="next-shot" aria-label="{h(c['next'])}">→</button></div></dialog>

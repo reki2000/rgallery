@@ -37,6 +37,7 @@ repository: https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY
 
 `author` はフッターに、`repository` はヘッダーのGitHubリンクに、`url` は canonical と sitemap に使います。
 スタイルは `static/style.css`、検索と画像拡大の処理は `static/site.js` で変更できます。
+ヘッダーのロゴは `scripts/build.py` の `LOGO_MARK`、faviconは `static/favicon.svg`、`favicon-48.png`、`apple-touch-icon.png` です。変えるときは4つを揃えてください。
 
 ## 作品の追加
 

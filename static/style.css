@@ -31,7 +31,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .mono { font-family: var(--mono); }
 .page { width: min(1120px, calc(100% - 112px)); margin: auto; }
 .site-header { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.wordmark { font-family: Georgia, 'Yu Mincho', 'Hiragino Mincho ProN', serif; font-size: var(--text-body); }
+.wordmark { display: inline-flex; align-items: center; gap: 11px; font-family: Georgia, 'Yu Mincho', 'Hiragino Mincho ProN', serif; font-size: var(--text-body); }
+.logo-mark { width: 24px; height: 24px; flex: 0 0 auto; }
+.logo-art { fill: var(--accent); }
 
 /* Header */
 .header-right { display: flex; align-items: center; gap: 20px; }
@@ -145,7 +147,8 @@ html:has(.panel[open]) { overflow: hidden; }
   body { background-size: 100% 48px; line-height: 1.7; }
   .page { width: calc(100% - 2 * var(--gutter)); }
   .site-header { height: 48px; }
-  .wordmark { font-size: 19px; }
+  .wordmark { gap: 8px; font-size: 19px; }
+  .logo-mark { width: 18px; height: 18px; }
   .header-right { gap: 4px; }
   .icon-link svg { width: 20px; height: 20px; }
   .languages { font-size: 12px; }
