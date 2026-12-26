@@ -1,0 +1,51 @@
+order: 35
+tags: [game]
+title:
+  ja: JCT LOOP
+  en: JCT LOOP
+summary:
+  ja: 首都高の分岐や駅を覚えながら走る3Dタイムアタック。首都高29コースと周辺30コースに加え、東京ICから博多駅まで約1,156kmを走る特別コースも選べる。昼夜や雨で街の表情が変わり、路線ごとに音楽も切り替わる。運転を任せて景色を眺めるオートデモ付き。道路や街並みは公開地図データを基に簡略化したもので、実際の道案内ではない。
+  en: A 3D time-attack drive that teaches you the junctions and stations along Tokyo’s Shuto Expressway. Choose from 29 Shuto Expressway courses and 30 in the surrounding region, or take on a special run of about 1,156 km from Tokyo to Hakata Station. The city changes with the hour and the rain, the music changes with the route, and an auto demo will do the driving. Roads and buildings are simplified from open map data and are not real-world guidance.
+technology: [Three.js, WebGL 2, Web Audio]
+url: https://reki2000.github.io/jctloop/
+repository: https://github.com/reki2000/jctloop
+note:
+  ja: 日本語・英語対応
+  en: Available in Japanese and English
+screenshots:
+  - src: screenshots/sunset.jpg
+    caption:
+      ja: 夕暮れの1号羽田線、芝浦JCTの手前
+      en: Dusk on Route 1, approaching Shibaura JCT
+  - src: screenshots/c1-night.jpg
+    caption:
+      ja: 夜の都心環状線、一ノ橋JCTへ
+      en: The Inner Circular Route at night, heading for Ichinohashi JCT
+  - src: screenshots/fuji.jpg
+    caption:
+      ja: 博多行き・御殿場付近で富士山を望む
+      en: The run to Hakata · Mt. Fuji near Gotemba
+  - src: screenshots/kanmon.jpg
+    caption:
+      ja: 博多行き・関門橋を渡って九州へ
+      en: The run to Hakata · Kanmon Bridge, the way into Kyushu
+  - src: screenshots/yui.jpg
+    caption:
+      ja: 博多行き・船が浮かぶ夕方の由比海岸
+      en: The run to Hakata · ships off the Yui coast at dusk
+  - src: screenshots/rain.jpg
+    caption:
+      ja: 雨の夜の3号渋谷線
+      en: Route 3 on a rainy night
+  - src: screenshots/map.jpg
+    caption:
+      ja: 分岐と最寄り駅を確認できるコースマップ
+      en: Course map with junctions and nearby stations
+  - src: screenshots/menu.jpg
+    caption:
+      ja: オートデモのシナリオと路線の選択
+      en: Choosing a scenario or route for the auto demo
+  - src: screenshots/mobile.jpg
+    caption:
+      ja: スマホ表示・画面下のボタンで操作
+      en: Phone view · driving with the on-screen buttons
