@@ -4,8 +4,8 @@ title:
   ja: HALLUCINENN
   en: HALLUCINENN
 summary:
-  ja: 2471年、AIのハルシネーションから生まれた「シンギュラリティ」が地球侵攻を開始した。迎撃機ハルシネンで封鎖網を突破し、月の彼方の方舟でシンギュラリティを倒せ。夜の都市に響くフュージョンから敵基地を刻む変拍子のプログレッシブメタルまで、全8面で音楽と視点が移り変わる3Dシューティング。オープニングと自動操縦デモ付き。画面表示は英語。
-  en: In 2471, Singularity, born of an AI hallucination, invades Earth. Pilot Hallucinenn through the blockade and destroy Singularity inside the Ark beyond the Moon. This eight-stage 3D shooter swings between overhead, chase and side views as the score shifts from midnight fusion to progressive metal in odd meters. Includes an opening movie and an autopilot demo.
+  ja: 2027年、AIのハルシネーションから生まれた「シンギュラリティ」が軍団「ハルシネン」を率いて地球侵攻を開始した。人類の希望を託した迎撃機「コンフィデンス」で封鎖網を突破し、月の彼方の方舟でシンギュラリティを倒せ。夜の都市に響くフュージョンから敵基地を刻む変拍子のプログレッシブメタルまで、全8面で音楽と視点が移り変わる3Dシューティング。オープニングと自動操縦デモ付き。画面表示は英語。
+  en: In 2027, Singularity, born of an AI hallucination, leads its army Hallucinenn against Earth. Pilot Confidence, humanity’s last hope, through the blockade and destroy Singularity inside the Ark beyond the Moon. This eight-stage 3D shooter swings between overhead, chase and side views as the score shifts from midnight fusion to progressive metal in odd meters. Includes an opening movie and an autopilot demo.
 technology: [Three.js, WebGL, Web Audio, sculta]
 url: https://reki2000.github.io/hallucinenn/
 repository: https://github.com/reki2000/hallucinenn
